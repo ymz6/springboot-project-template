@@ -16,6 +16,7 @@
 	<properties>
 		<java.version>21</java.version>
 		<springdoc.openapi.version>2.10.1</springdoc.openapi.version>
+		<hutool.version>5.8.48</hutool.version>
 	</properties>
 	<dependencies>
 		<!-- 坐标摆放规则：同一个 groupId 的坐标应聚在一起，新的 groupId 放到最后 -->
@@ -45,6 +46,11 @@
 			<version>${springdoc.openapi.version}</version>
 		</dependency>
 
+		<dependency>
+			<groupId>cn.hutool</groupId>
+			<artifactId>hutool-all</artifactId>
+			<version>${hutool.version}</version>
+		</dependency>
 	</dependencies>
 
 	<build>
