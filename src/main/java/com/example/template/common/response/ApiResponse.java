@@ -27,7 +27,7 @@ public record ApiResponse<T>(
     }
 
     /**
-     * 构建无需数据的成功相应
+     * 构建无需数据的成功响应
      *
      * @return ApiResponse
      */
