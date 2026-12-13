@@ -4,7 +4,6 @@ import com.example.template.common.response.ApiResponse;
 import jakarta.servlet.ServletException;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -85,17 +84,7 @@ public class GlobalExceptionHandler {
     }
 
     private ResponseEntity<ApiResponse<Void>> buildResponseEntity(ErrorCode errorCode, String msg) {
-        return ResponseEntity.status(toHttpStatus(errorCode))
+        return ResponseEntity.status(errorCode.getHttpStatus())
                 .body(ApiResponse.fail(errorCode, msg));
-    }
-
-    private HttpStatus toHttpStatus(ErrorCode errorCode) {
-        return switch (errorCode) {
-            case BAD_REQUEST -> HttpStatus.BAD_REQUEST;
-            case UNAUTHORIZED -> HttpStatus.UNAUTHORIZED;
-            case FORBIDDEN -> HttpStatus.FORBIDDEN;
-            case NOT_FOUND -> HttpStatus.NOT_FOUND;
-            case SYSTEM_ERROR -> HttpStatus.INTERNAL_SERVER_ERROR;
-        };
     }
 }
