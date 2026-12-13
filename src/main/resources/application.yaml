@@ -3,3 +3,6 @@ spring:
     name: template
   profiles:
     active: local
+server:
+  servlet:
+    context-path: /api
